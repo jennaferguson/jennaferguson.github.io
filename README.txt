@@ -38,3 +38,17 @@ Delivery has not been live-tested or activated by the website builder.
 TYPOGRAPHY/MOBILE REVIEW: See TYPOGRAPHY-MOBILE-REVIEW.md for the complete audit, implemented fixes, test scope and limitations.
 
 CORS FIX: Contact form now uses a native HTTPS POST, not AJAX. The visitor navigates to FormSubmit for submission/verification. Confirm the activation email and test actual delivery after deployment. No live email delivery has been verified.
+
+
+MOTION UPDATE (December 2026)
+- New files: assets/motion.css and assets/motion.js, loaded on every page after style.css and main.js.
+- Homepage: short intro curtain on the first visit of a browser session (click or any key skips it),
+  animated hero, rotating text ring around the portrait, marquee band, count-up numbers, drawn skill icons.
+- All pages: word-by-word headline entrance, scroll reveals, page transitions (Chrome, Edge, Safari 18.2+),
+  scroll progress bar, header that hides on scroll down, card tilt and hover effects, magnetic buttons,
+  "View" cursor on project cards, back-to-top button.
+- Lightbox: previous/next buttons and phone swipe.
+- Content is only hidden while motion.js runs and the visitor allows motion. With reduced motion or
+  without JavaScript, everything shows immediately. A 3.5 second fallback reveals the page if a script fails.
+- Fonts now load with <link> tags instead of a CSS @import. Link preview image: assets/og-image.jpg.
+- Homepage photo: assets/profile.webp with assets/profile.jpg fallback (about 60 KB instead of 2 MB).

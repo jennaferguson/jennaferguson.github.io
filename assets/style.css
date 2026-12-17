@@ -1,5 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Oswald:wght@500;600;700&family=Montserrat:wght@400;500;600;700&display=swap');
-/* One responsive design system. No scroll-triggered visibility effects. */
+
 :root{--cream:#fff9fb;--page:#fbf5f7;--ink:#151315;--deep:#995466;--rose:#bc7a88;--line:#e4d5da;--soft:#f2e6eb;--blush:#f4e8ec;--berry:#151315;--sans:'Montserrat',Arial,sans-serif;--serif:'Playfair Display',Georgia,serif;--script:'Pinyon Script','Brush Script MT',cursive;--display:'Oswald','Arial Narrow',Impact,sans-serif}
 *,*::before,*::after{box-sizing:border-box}
 html{font-size:16px;scroll-behavior:auto;scroll-padding-top:110px}

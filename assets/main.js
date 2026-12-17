@@ -17,6 +17,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // Contact form submits directly to Formspree using its HTML form endpoint.
 
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const filters = [...document.querySelectorAll('.filters button')];
   filters.forEach(button => {
     button.setAttribute('aria-pressed', String(button.classList.contains('on')));
@@ -24,6 +25,14 @@ document.addEventListener('DOMContentLoaded', () => {
       filters.forEach(b => { b.classList.toggle('on', b === button); b.setAttribute('aria-pressed', String(b === button)); });
       document.querySelectorAll('.cat-block').forEach(section => {
         section.hidden = button.dataset.cat !== 'all' && section.dataset.cat !== button.dataset.cat;
+      });
+      if (reduceMotion) return;
+      [...document.querySelectorAll('.cat-block:not([hidden]) .proj')].forEach((card, i) => {
+        card.classList.remove('pop', 'rv', 'in');
+        void card.offsetWidth;
+        card.style.setProperty('--d', `${Math.min(i, 6) * 80}ms`);
+        card.classList.add('pop');
+        setTimeout(() => { card.classList.remove('pop'); card.style.removeProperty('--d'); }, 1400);
       });
     });
   });
@@ -37,17 +46,37 @@ document.addEventListener('DOMContentLoaded', () => {
     overlay.setAttribute('aria-modal', 'true');
     overlay.setAttribute('aria-label', 'Project image viewer');
     overlay.setAttribute('aria-hidden', 'true');
-    overlay.innerHTML = '<button type="button" class="lb-close" aria-label="Close image viewer">&times;</button><img alt=""><p class="lb-caption"></p>';
+    const many = images.length > 1;
+    overlay.innerHTML = '<button type="button" class="lb-close" aria-label="Close image viewer">&times;</button>' +
+      (many ? '<button type="button" class="lb-nav lb-prev" aria-label="Previous image">&larr;</button><button type="button" class="lb-nav lb-next" aria-label="Next image">&rarr;</button>' : '') +
+      '<img alt=""><p class="lb-caption" aria-live="polite"></p>';
     document.body.append(overlay);
-    const close = overlay.querySelector('button');
+    const close = overlay.querySelector('.lb-close');
     const large = overlay.querySelector('img');
     const caption = overlay.querySelector('p');
+    const buttons = [...overlay.querySelectorAll('button')];
     let index = 0, previousFocus;
     const display = () => {
       large.src = images[index].src;
       large.alt = images[index].alt;
       caption.textContent = `${images[index].alt} (${index + 1} of ${images.length})`;
     };
+    const go = step => {
+      index = (index + step + images.length) % images.length;
+      if (reduceMotion) { display(); return; }
+      large.classList.add('swap');
+      setTimeout(() => { display(); large.classList.remove('swap'); }, 170);
+    };
+    overlay.querySelector('.lb-prev')?.addEventListener('click', () => go(-1));
+    overlay.querySelector('.lb-next')?.addEventListener('click', () => go(1));
+    let touchX = null, touchY = null;
+    overlay.addEventListener('touchstart', e => { touchX = e.touches[0].clientX; touchY = e.touches[0].clientY; }, {passive:true});
+    overlay.addEventListener('touchend', e => {
+      if (touchX === null || !many) return;
+      const dx = e.changedTouches[0].clientX - touchX, dy = e.changedTouches[0].clientY - touchY;
+      if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) go(dx < 0 ? 1 : -1);
+      touchX = touchY = null;
+    }, {passive:true});
     const dismiss = () => {
       overlay.classList.remove('open');
       overlay.setAttribute('aria-hidden', 'true');
@@ -70,10 +99,12 @@ document.addEventListener('DOMContentLoaded', () => {
     document.addEventListener('keydown', e => {
       if (!overlay.classList.contains('open')) return;
       if (e.key === 'Escape') dismiss();
-      if (e.key === 'Tab') { e.preventDefault(); close.focus(); }
-      if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
-        index = (index + (e.key === 'ArrowRight' ? 1 : -1) + images.length) % images.length; display();
+      if (e.key === 'Tab') {
+        e.preventDefault();
+        const at = buttons.indexOf(document.activeElement);
+        buttons[(at + (e.shiftKey ? -1 : 1) + buttons.length) % buttons.length].focus();
       }
+      if (many && (e.key === 'ArrowRight' || e.key === 'ArrowLeft')) go(e.key === 'ArrowRight' ? 1 : -1);
     });
   }
 
@@ -102,8 +133,10 @@ document.addEventListener('DOMContentLoaded', () => {
       mx = e.clientX; my = e.clientY;
       document.documentElement.classList.add('custom-cursor');
       dot.classList.add('show'); ring.classList.add('show');
-      const hover = !!e.target.closest('a,button,input,textarea,select');
+      const view = !!e.target.closest('.proj,.gallery-open');
+      const hover = !view && !!e.target.closest('a,button,input,textarea,select');
       dot.classList.toggle('hover', hover); ring.classList.toggle('hover', hover);
+      dot.classList.toggle('view', view); ring.classList.toggle('view', view);
       if (!frame) frame = requestAnimationFrame(animate);
     }, {passive:true});
     document.addEventListener('mouseleave', hide);
