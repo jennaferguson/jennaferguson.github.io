@@ -146,4 +146,74 @@
     var tb = cur.parentElement;
     tb.scrollLeft = Math.max(0, cur.offsetLeft - (tb.clientWidth - cur.offsetWidth) / 2);
   }
+  /* ---------- 7. Before / after phone (transform + opacity only) ---------- */
+  [].forEach.call(d.querySelectorAll('[data-demo]'), function (demo) {
+    var shots = [].slice.call(demo.querySelectorAll('.ph'));
+    var view = demo.querySelector('.phone__view');
+    var btns = [].slice.call(demo.querySelectorAll('[data-show]'));
+    var playBtn = demo.querySelector('[data-play]');
+    if (shots.length < 2 || !view) return;
+    var cur = -1, timer = null, playing = !reduce, seen = false, DWELL = 6400;
+    var show = function (n) {
+      shots.forEach(function (im, i) {
+        if (i === n) {
+          im.classList.remove('is-run');
+          im.style.setProperty('--dist', Math.max(0, Math.round(im.getBoundingClientRect().height - view.getBoundingClientRect().height)) + 'px');
+          void im.offsetWidth;
+          im.classList.add('is-on');
+          if (!reduce) im.classList.add('is-run');
+        } else if (im.classList.contains('is-on')) {
+          im.classList.remove('is-on');
+          setTimeout(function () { if (!im.classList.contains('is-on')) im.classList.remove('is-run'); }, 800);
+        }
+      });
+      cur = n;
+      demo.setAttribute('data-state', n === 0 ? 'before' : 'after');
+      btns.forEach(function (b) { b.setAttribute('aria-pressed', String(+b.getAttribute('data-show') === n)); });
+    };
+    var tick = function () { show((cur + 1) % shots.length); };
+    var start = function () { if (!timer && playing && seen) timer = setInterval(tick, DWELL); };
+    var stopT = function () { if (timer) { clearInterval(timer); timer = null; } };
+    var label = function () {
+      if (!playBtn) return;
+      playBtn.textContent = playing ? 'Pause' : 'Play';
+      playBtn.setAttribute('aria-pressed', String(!playing));
+    };
+    btns.forEach(function (b) {
+      b.addEventListener('click', function () { playing = false; stopT(); label(); show(+b.getAttribute('data-show')); });
+    });
+    if (playBtn) playBtn.addEventListener('click', function () {
+      playing = !playing; label();
+      if (playing) { show((cur + 1) % shots.length); start(); } else stopT();
+    });
+    label();
+    show(0);
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (es) {
+        es.forEach(function (en) {
+          if (en.isIntersecting) { if (!seen) { seen = true; show(0); } start(); }
+          else stopT();
+        });
+      }, { threshold: 0.45 }).observe(view);
+    } else { seen = true; }
+    d.addEventListener('visibilitychange', function () { if (d.hidden) stopT(); else start(); });
+  });
+
+  /* ---------- 8. Content picker (shows one carousel at a time) ------------ */
+  [].forEach.call(d.querySelectorAll('[data-picker]'), function (pk) {
+    var btns = [].slice.call(pk.querySelectorAll('button[data-set]'));
+    var boxes = [].slice.call(d.querySelectorAll('[data-setbox]'));
+    btns.forEach(function (b) {
+      b.addEventListener('click', function () {
+        var id = b.getAttribute('data-set');
+        btns.forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+        boxes.forEach(function (bx) {
+          var on = bx.getAttribute('data-setbox') === id;
+          bx.hidden = !on;
+          if (on) { var t = bx.querySelector('.car__track'); if (t) t.scrollLeft = 0; }
+        });
+        window.dispatchEvent(new Event('resize'));
+      });
+    });
+  });
 })();
