@@ -71,7 +71,9 @@ button{font:inherit;color:inherit}
 .intro{display:none}
 html.js:not(.seen) .intro{display:grid}
 .intro{position:fixed;inset:0;z-index:300;place-items:center;overflow:hidden;overscroll-behavior:none;touch-action:none}
-.intro::before{content:"";position:absolute;inset:0;background:var(--paper) url(../img/paper.webp) 0 0/512px}
+.intro{--stripe:color-mix(in srgb,var(--baby) 40%,#FBF9F4)}
+.intro::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,#FBF9F4 0 24px,var(--stripe) 24px 48px)}
+@media (max-width:819px){.intro::before{background:repeating-linear-gradient(90deg,#FBF9F4 0 14px,var(--stripe) 14px 28px)}}
 .intro__stage{position:relative;z-index:1;width:100%;height:100%;display:grid;place-items:center;padding-bottom:4.2rem}
 .scene{position:relative;display:block;width:min(92vw,calc((100svh - 9.5rem)*1.2195),880px);aspect-ratio:1000/820;container-type:inline-size;cursor:pointer;-webkit-tap-highlight-color:transparent;transform-origin:50% 46%}
 .scene .layer{position:absolute;left:-6%;top:-2.439%;width:112%;height:109.756%;max-width:none;pointer-events:none;user-select:none;-webkit-user-drag:none}
@@ -132,7 +134,11 @@ h1[tabindex="-1"]:focus,h1[tabindex="-1"]:focus-visible{outline:none}
 
 /* the stack */
 .files{position:relative;display:flex;flex-direction:column}
-.folder{--F:clamp(2.1rem,min(3.2vw,4.1svh),3.2rem);--labh:calc(var(--F)*1.7);--stitch:rgb(36 29 32/.6);--g:clamp(2.5rem,calc(var(--F)*1.15),3.1rem);--label:#FFFBF4;--tabh:clamp(38px,4.4svh,50px);--strip:calc(var(--tabh) + var(--labh) + 20px);--n:24;--r:30px;--fr:18px;--tabw:clamp(262px,28cqw,400px);--tl:5cqw;--fh:calc(var(--strip) + var(--tabh) + 44px);--c:var(--baby);--fg:var(--ink);--accent:var(--ink);
+/* Each folder: the big name sits on a paper label on the TAB. Under it, a thin strip of folder
+   shows a small caption and a round arrow, on the side away from the tab. */
+.folder{--F:clamp(2.1rem,min(3.1vw,3.9svh),3.2rem);--labh:calc(var(--F)*1.65);--tp:8px;--g:clamp(2.3rem,calc(var(--F)*1.1),2.9rem);--label:#FFFBF4;
+  --tabh:calc(var(--labh) + var(--tp)*2);--band:calc(var(--g) + 10px);--strip:calc(var(--tabh) + var(--band));
+  --r:30px;--fr:18px;--tabw:calc(var(--F)*7.9 + 24px);--tl:5cqw;--edge:max(1.2rem,4.4cqw);--fh:calc(var(--strip) + var(--tabh) + 44px);--c:var(--baby);--fg:var(--ink);--accent:var(--ink);
   position:relative;display:block;height:var(--h,var(--fh));margin-top:calc(var(--strip) - var(--fh));container-type:inline-size;text-decoration:none;color:var(--fg);pointer-events:none;transition:transform .4s var(--ease),opacity .35s}
 .folder:first-child{margin-top:0}
 .folder--last{--h:calc(var(--strip) + clamp(56px,7svh,90px))}
@@ -144,9 +150,7 @@ h1[tabindex="-1"]:focus,h1[tabindex="-1"]:focus-visible{outline:none}
 .c-lemon{--c:var(--lemon)}
 .c-paper{--c:var(--paper)}
 .c-blue{--c:var(--blue)}
-.c-ink{--c:var(--ink);--fg:var(--paper);--accent:var(--baby);--stitch:rgb(245 240 232/.7)}
-
-.folder--wide{--tabw:min(372px,94cqw);--n:34}
+.c-ink{--c:var(--ink);--fg:var(--paper);--accent:var(--baby)}
 
 /* tab positions (left offsets; right ones are measured from the right edge) */
 .tab-l1{--tl:5cqw}
@@ -158,28 +162,34 @@ h1[tabindex="-1"]:focus,h1[tabindex="-1"]:focus-visible{outline:none}
 .shape{position:absolute;inset:0;filter:drop-shadow(0 -5px 9px rgb(36 29 32/.16))}
 .shape__body,.shape__tab{position:absolute;pointer-events:auto;background-color:var(--c);background-image:url(../img/linen.webp);background-size:256px 256px;background-repeat:repeat}
 .shape__body{left:0;right:0;bottom:0;top:var(--tabh);border-radius:var(--r) var(--r) 0 0;background-position:0 calc(var(--tabh)*-1)}
-.shape__tab{top:0;left:var(--tl);width:var(--tabw);height:calc(var(--tabh) + 1px);border-radius:18px 18px 0 0;background-position:calc(var(--tl)*-1) 0}
+.shape__tab{top:0;left:var(--tl);width:var(--tabw);height:calc(var(--tabh) + 1px);border-radius:22px 22px 0 0;background-position:calc(var(--tl)*-1) 0}
 .shape__tab::before,.shape__tab::after{content:"";position:absolute;bottom:0;width:var(--fr);height:var(--fr);background-color:var(--c);background-image:url(../img/linen.webp);background-size:256px 256px}
 .shape__tab::before{left:calc(var(--fr)*-1);background-position:calc(var(--tl)*-1 + var(--fr)) 0;-webkit-mask:radial-gradient(circle at 0 0,transparent calc(var(--fr) - .6px),#000 var(--fr));mask:radial-gradient(circle at 0 0,transparent calc(var(--fr) - .6px),#000 var(--fr))}
 .shape__tab::after{right:calc(var(--fr)*-1);background-position:calc((var(--tl) + var(--tabw))*-1) 0;-webkit-mask:radial-gradient(circle at 100% 0,transparent calc(var(--fr) - .6px),#000 var(--fr));mask:radial-gradient(circle at 100% 0,transparent calc(var(--fr) - .6px),#000 var(--fr))}
 
-/* tab text + big label row */
-.tag{position:absolute;z-index:2;top:0;left:var(--tl);width:var(--tabw);height:var(--tabh);display:flex;align-items:center;justify-content:center;padding-top:2px;font:700 min(1.08rem,calc((var(--tabw) - 1.6rem)/var(--n)/.56))/1 var(--sans);letter-spacing:.005em;white-space:nowrap;pointer-events:auto}
-.row{position:absolute;z-index:2;left:0;right:0;top:calc(var(--tabh) + 10px);height:var(--labh);display:flex;align-items:center;justify-content:center;pointer-events:auto}
-/* the label: a paper slip centred on the folder, with the words centred on the slip */
-.fname{position:relative;box-sizing:border-box;display:block;height:var(--labh);min-width:calc(var(--F)*8.4);padding:0 calc(var(--g)/2 + .9rem);background:var(--label);color:var(--ink);border:1.5px solid var(--ink);border-radius:8px;outline:1.5px dotted var(--stitch);outline-offset:4px;box-shadow:0 1px 0 #fff inset,0 5px 12px rgb(36 29 32/.2);
+/* the label: a paper slip on the tab, words centred on the slip */
+.row{display:contents}
+.fname{position:absolute;z-index:2;left:calc(var(--tl) + 12px);top:var(--tp);width:calc(var(--tabw) - 24px);height:var(--labh);box-sizing:border-box;display:block;padding:0;background:var(--label);color:var(--ink);border:1.5px solid var(--ink);border-radius:9px;box-shadow:0 1px 0 #fff inset,0 3px 7px rgb(36 29 32/.22);pointer-events:auto;
   font:500 var(--F)/calc(var(--labh) - 3px) var(--serif);font-optical-sizing:none;font-variation-settings:"opsz" 12;letter-spacing:-.02em;white-space:nowrap;text-align:center}
 .fname .script{font-size:1.1em;letter-spacing:0;font-variation-settings:normal;-webkit-text-stroke:.4px var(--ink);color:var(--ink);padding:0 .04em}
-/* the round arrow sits on the slip's right edge and adds no width, so the slip stays centred */
-.go{flex:none;position:relative;display:grid;place-items:center;width:var(--g);height:var(--g);margin:0 calc(var(--g)/-2);background:var(--baby);color:var(--ink);border:1.5px solid var(--ink);border-radius:50%;box-shadow:0 0 0 3px var(--label);font:600 calc(var(--g)*.46)/1 var(--sans);transition:transform .35s var(--ease),background .25s,color .25s}
+
+/* small caption + round arrow in the strip under the tab, on the side away from the tab */
+.tag{position:absolute;z-index:2;top:var(--tabh);height:var(--band);display:flex;align-items:center;font:700 1.05rem/1.15 var(--sans);letter-spacing:.005em;color:var(--fg);pointer-events:auto;max-width:calc(100cqw - var(--g) - var(--edge)*2 - 14px)}
+.go{position:absolute;z-index:2;top:calc(var(--tabh) + (var(--band) - var(--g))/2);display:grid;place-items:center;width:var(--g);height:var(--g);background:var(--baby);color:var(--ink);border:1.5px solid var(--ink);border-radius:50%;box-shadow:0 0 0 3px var(--label);font:600 calc(var(--g)*.46)/1 var(--sans);pointer-events:auto;transition:transform .35s var(--ease),background .25s,color .25s}
+.tab-l1 .go,.tab-l2 .go{right:var(--edge)}
+.tab-l1 .tag,.tab-l2 .tag{right:calc(var(--edge) + var(--g) + 14px);justify-content:flex-end;text-align:right}
+.tab-r1 .go,.tab-r2 .go{left:var(--edge)}
+.tab-r1 .tag,.tab-r2 .tag{left:calc(var(--edge) + var(--g) + 14px)}
 
 @media (hover:hover){
-  .folder:hover{transform:translateY(-4px)}
-  .folder:hover .go{transform:translateX(5px);background:var(--ink);color:var(--baby)}
+  .folder:hover{transform:translateY(-3px)}
+  .folder:hover .go{background:var(--ink);color:var(--baby)}
+  .tab-l1:hover .go,.tab-l2:hover .go{transform:translateX(5px)}
+  .tab-r1:hover .go,.tab-r2:hover .go{transform:translateX(-5px)}
 }
 .folder:focus-visible{outline:none}
 .folder:focus-visible .go{background:var(--ink);color:var(--baby)}
-.folder:focus-visible .fname{outline:3px solid var(--ink);outline-offset:5px}
+.folder:focus-visible .fname{outline:3px solid var(--ink);outline-offset:3px}
 
 /* leaving: the chosen folder lifts, the rest settle back */
 .hub.is-leaving .folder:not(.is-picked){opacity:0;transform:translateY(14px)}
@@ -196,12 +206,13 @@ h1[tabindex="-1"]:focus,h1[tabindex="-1"]:focus-visible{outline:none}
   .hub h1{display:block;font-size:clamp(3.8rem,19vw,5.4rem);line-height:.9}
   .hub h1 .script{display:block;font-size:1.12em;margin-left:-.02em;top:0}
   .dotlabel{position:static;display:inline-block;transform:none;margin-bottom:1rem;font-size:1.05rem}
-  .folder{--F:min(clamp(1.8rem,9.7vw,2.6rem),calc((100vw - 9.4rem)/6.8));--g:2.3rem;--tabh:42px;--r:24px;--tabw:min(288px,76cqw);--tl:4cqw}
-  .folder--wide{--tabw:min(372px,92cqw)}
+  .folder{--F:clamp(1.8rem,8.6vw,2.6rem);--g:2.3rem;--tp:7px;--r:24px;--tl:6cqw}
+  .tag{font-size:1rem}
   .folder--last{--h:calc(var(--strip) + 56px)}
-  .tab-r1{--tl:calc(100cqw - var(--tabw) - 4cqw)}
-  .tab-r2{--tl:calc(100cqw - var(--tabw) - 18cqw)}
-  .tab-l2{--tl:min(22cqw,calc(100cqw - var(--tabw) - 4cqw))}
+  .tab-l1{--tl:6cqw}
+  .tab-r1{--tl:calc(100cqw - var(--tabw) - 6cqw)}
+  .tab-r2{--tl:max(4cqw,calc(100cqw - var(--tabw) - 20cqw))}
+  .tab-l2{--tl:min(24cqw,calc(100cqw - var(--tabw) - 6cqw))}
 }
 
 /* ==========================================================================
@@ -510,3 +521,108 @@ a.svc__c:hover{transform:translateY(-4px)}
 @media (hover:hover){.pj__card:hover{transform:translateY(-4px)}}
 .pj__card:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 @media (max-width:640px){.pj{grid-template-columns:1fr}.pj__next{order:-1;text-align:left;align-items:flex-start}}
+
+
+/* ==========================================================================
+   Contact: write a letter (envelope -> mailbox)
+   Motion is transform + opacity only. Without JS it is a plain card.
+   ========================================================================== */
+.post{--ew:min(440px,calc(100vw - var(--pad)*2));--eh:calc(var(--ew)*.6);--rose:color-mix(in oklch,var(--baby) 64%,var(--ink));--card:#FFFBF4;padding:clamp(1.6rem,4vw,3rem) 0 clamp(1rem,3vw,2rem)}
+.post__head h2{font:400 clamp(2.5rem,6.2vw,4.4rem)/.95 var(--serif);letter-spacing:-.04em}
+.post__head h2 .script{font-size:1.2em;letter-spacing:0;margin-left:.04em}
+.post__head p{max-width:36rem;margin-top:1rem;font-size:1.08rem}
+.post__stage{margin-top:2rem;display:grid;gap:1.6rem;justify-items:center}
+.post__zone{position:relative;width:var(--ew);display:flex;flex-direction:column}
+@media (min-width:820px){
+  .post{--ew:min(440px,42vw)}
+  .post__stage{grid-template-columns:minmax(0,1fr) minmax(220px,300px);align-items:end;justify-items:center;gap:2rem}
+}
+
+/* the card (a real form: big readable fields) */
+.post__card{position:relative;z-index:2;align-self:center;width:calc(var(--ew)*.9);padding:1.2rem 1.4rem calc(var(--eh)*.3 + .6rem);background:var(--card);border:1.5px solid var(--ink);border-radius:14px;box-shadow:var(--sh-s)}
+.card__to{font-size:2.5rem;line-height:1;margin:0 0 .2rem}
+.f{display:block;margin-top:.9rem}
+.f span{display:block;margin-bottom:.2rem;font:700 .76rem/1.2 var(--sans);letter-spacing:.12em;text-transform:uppercase}
+.f input,.f textarea{display:block;width:100%;margin:0;padding:.45rem .1rem;border:0;border-bottom:1.5px solid var(--ink);border-radius:0;background:transparent;color:var(--ink);font:400 1rem/1.5 var(--sans);-webkit-appearance:none;appearance:none}
+.f textarea{min-height:6.4rem;resize:vertical;line-height:28px;padding:0 .1rem;background:repeating-linear-gradient(transparent 0 27px,rgb(36 29 32/.2) 27px 28px)}
+.f input:focus,.f textarea:focus{outline:none;border-bottom-color:var(--ink);background-color:var(--lemon);box-shadow:0 2px 0 var(--ink)}
+.f textarea:focus{background-image:repeating-linear-gradient(transparent 0 27px,rgb(36 29 32/.2) 27px 28px)}
+.hp{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;opacity:0;pointer-events:none}
+.card__err{margin-top:.9rem;padding:.6rem .8rem;border-radius:10px;background:var(--creamy);border:1.5px solid var(--ink);font:600 .95rem/1.45 var(--sans)}
+.card__err a{font-weight:700}
+.card__row{display:flex;justify-content:flex-end;margin-top:1.1rem}
+.card__fine{margin-top:.8rem;font:500 .86rem/1.45 var(--sans);color:var(--ink-soft)}
+
+/* the envelope */
+.env{position:relative;width:var(--ew);height:var(--eh);margin-top:calc(var(--eh)*-.32)}
+.env svg{position:absolute;left:0;top:0;width:100%;overflow:visible}
+.env__back{height:100%;z-index:1}
+.env__front{height:100%;z-index:3}
+.e-back{fill:var(--baby);stroke:var(--ink);stroke-width:3}
+.e-front{fill:var(--bloom);stroke:var(--ink);stroke-width:3;stroke-linejoin:round}
+.e-seam{fill:none;stroke:var(--ink);stroke-width:2;stroke-linejoin:round;opacity:.55}
+.e-stamp rect{fill:var(--lemon);stroke:var(--ink);stroke-width:2}
+.e-stamp .e-stamp__in{fill:none;stroke-width:1.5;stroke-dasharray:3 3}
+.e-to{font:400 46px/1 var(--script);fill:var(--ink)}
+.env__flap{position:absolute;left:0;top:0;width:100%;height:60.6%;z-index:4;transform-origin:50% 0;transform-style:preserve-3d}
+.env__flap svg{height:100%;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.flap__in{transform:rotateX(180deg)}
+.e-flap{fill:var(--bloom);stroke:var(--ink);stroke-width:3;stroke-linejoin:round}
+.e-flap--in{fill:color-mix(in srgb,var(--baby) 55%,#fff)}
+.env__seal{position:absolute;left:50%;top:58.3%;z-index:5;width:clamp(46px,calc(var(--ew)*.14),62px);aspect-ratio:1;pointer-events:none}
+.env__seal svg{width:100%;height:100%;filter:drop-shadow(0 2px 2px rgb(36 29 32/.3))}
+.w-o{fill:var(--rose)}.w-i{fill:color-mix(in srgb,var(--rose) 82%,#fff);stroke:color-mix(in srgb,var(--rose) 70%,var(--ink));stroke-width:1.5}.w-h{fill:var(--card)}
+
+/* the mailbox */
+.post__mail{position:relative;z-index:1;width:min(260px,66vw)}
+.mb{display:block;width:100%;height:auto;overflow:visible}
+.mb-gr{fill:rgb(36 29 32/.14)}
+.mb-post{fill:var(--paper);stroke:var(--ink);stroke-width:3}
+.mb-body{fill:var(--baby);stroke:var(--ink);stroke-width:3}
+.mb-door{fill:var(--bloom);stroke:var(--ink);stroke-width:2.5}
+.mb-slot{fill:var(--ink)}
+.mb-latch{fill:var(--paper);stroke:var(--ink);stroke-width:2.5}
+.mb-txt{font:400 38px/1 var(--script);fill:var(--ink)}
+.mb-arm{fill:var(--paper);stroke:var(--ink);stroke-width:2.5}
+.mb-fl{fill:var(--lemon);stroke:var(--ink);stroke-width:2.5}
+.mb-flag{transform:rotate(100deg);transform-origin:200px 150px}
+
+/* prompt + result text live in the space above the envelope */
+.post__prompt{position:absolute;left:0;right:0;top:0;height:calc(100% - var(--eh)*.58);z-index:1;display:grid;place-items:center;padding:.6rem}
+.invite,.result{grid-area:1/1;text-align:center;max-width:22rem}
+.invite__h,.result__h{font-size:clamp(2.6rem,7vw,3.6rem);line-height:1}
+.invite__p,.result__p{margin:.7rem 0 1.1rem;font-size:1.05rem;text-wrap:balance}
+.result__row{display:flex;flex-wrap:wrap;gap:.6rem;justify-content:center}
+.result__row .btn{min-height:2.7rem;padding:.6rem 1.15rem;font-size:.8rem}
+
+/* no JS: just the card */
+html:not(.js) .env,html:not(.js) .post__mail,html:not(.js) .post__prompt{display:none}
+html:not(.js) .post__card{padding-bottom:1.4rem;width:min(100%,520px)}
+html:not(.js) .post__zone{width:min(100%,520px)}
+
+/* with JS: states. closed -> open -> sealed -> going -> dropped */
+html.js .post__card{transform-origin:50% 100%;transition:transform .8s var(--ease) .3s,opacity .5s ease .3s,visibility 0s}
+html.js .post:not([data-state=open]) .post__card{opacity:0;visibility:hidden;pointer-events:none;transform:translateY(34%) scale(.72);transition:transform .6s var(--ease),opacity .4s ease,visibility 0s .6s}
+html.js .env{cursor:default}
+html.js .post:not([data-state]) .env,html.js .post[data-state=closed] .env{cursor:pointer}
+html.js .env__flap{transition:transform .6s var(--ease),z-index 0s .3s}
+html.js .post[data-state=open] .env__flap{transform:perspective(900px) rotateX(-180deg);z-index:0}
+html.js .env__seal{opacity:0;transform:translate(-50%,-50%) scale(1.8) rotate(-14deg);transition:opacity .2s ease,transform .25s ease}
+html.js .post:is([data-state=sealed],[data-state=going],[data-state=dropped]) .env__seal{opacity:1;transform:translate(-50%,-50%) scale(1) rotate(-8deg);transition:opacity .15s ease .95s,transform .4s cubic-bezier(.3,1.7,.5,1) .95s}
+html.js .invite{transition:opacity .35s ease,visibility 0s}
+html.js .post[data-state=open] .invite,html.js .post:is([data-state=sealed],[data-state=going],[data-state=dropped]) .invite{opacity:0;visibility:hidden;transition:opacity .25s ease,visibility 0s .25s}
+html.js .result{opacity:0;visibility:hidden;transition:opacity .3s ease,visibility 0s .3s}
+html.js .post[data-state=dropped] .result{opacity:1;visibility:visible;transition:opacity .5s ease .5s,visibility 0s .5s}
+html.js .env{transition:transform 1s cubic-bezier(.55,0,.25,1)}
+html.js .post[data-state=going] .env{z-index:6;transform:translate(var(--dx,0),var(--dy,0)) scale(var(--s,.4))}
+html.js .post[data-state=dropped] .env{z-index:0;transform:translate(var(--dx,0),calc(var(--dy,0px) + var(--drop,0px))) scale(var(--s,.4));transition:transform .7s cubic-bezier(.5,0,.9,.6)}
+html.js .mb-flag{transition:transform .6s cubic-bezier(.3,1.6,.5,1)}
+html.js .post[data-state=dropped][data-ok] .mb-flag{transform:rotate(0);transition-delay:.75s}
+
+@media (max-width:819px){
+  .post__card{padding:1.1rem 1.1rem calc(var(--eh)*.3 + .6rem)}
+  .card__to{font-size:2.3rem}
+}
+@media (prefers-reduced-motion:reduce){
+  .post *,.post{transition:none!important;animation:none!important}
+}

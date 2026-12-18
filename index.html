@@ -18,8 +18,8 @@
 <link rel="preload" href="assets/fonts/pinyon-script.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/bodoni-moda.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/site.css?v=r2">
-<script>(function(){var h=document.documentElement;h.classList.add('js');try{if(sessionStorage.getItem('jf-seen'))h.classList.add('seen')}catch(e){}})()</script>
+<link rel="stylesheet" href="assets/css/site.css?v=r6">
+<script>(function(){var h=document.documentElement;h.classList.add('js');try{if(/[?&]cover(&|=|$)/.test(location.search)){sessionStorage.removeItem('jf-seen');history.replaceState(null,'',location.pathname+location.hash)}if(sessionStorage.getItem('jf-seen'))h.classList.add('seen')}catch(e){}})()</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -29,7 +29,7 @@
   <button class="intro__skip" type="button">Skip</button>
   <div class="intro__stage">
     <div class="scene">
-      <img class="layer" src="assets/img/folder-back.webp" alt="" width="1250" height="1025" decoding="async">
+      <img class="layer" src="assets/img/folder-back-clean.webp" alt="" width="1250" height="1025" decoding="async">
       <div class="cover">
         <img class="layer" src="assets/img/folder-front.webp" alt="" width="1250" height="1025" decoding="async">
         <div class="cover__text" aria-hidden="true">
@@ -38,7 +38,7 @@
           <span class="c-name">Jenna Ferguson</span>
         </div>
         <figure class="polaroid" aria-hidden="true">
-          <img src="assets/img/jenna-bw.webp" alt="" width="560" height="560" decoding="async">
+          <img src="assets/img/jenna-portrait.webp" alt="" width="640" height="640" decoding="async">
           <svg class="clip" viewBox="0 0 40 112" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M14 70V26a11 11 0 0 1 22 0v62a15 15 0 0 1-30 0V34a8 8 0 0 1 16 0v52" stroke="#9C9FA6" stroke-width="3.6"/><path d="M14 70V26a11 11 0 0 1 22 0v62a15 15 0 0 1-30 0V34a8 8 0 0 1 16 0v52" stroke="#EEF0F2" stroke-width="1.4" transform="translate(-.9 -.7)"/></svg>
         </figure>
       </div>
@@ -54,7 +54,7 @@
 <!-- ============ Home: a vertical stack of file folders ============ -->
 <section class="hub" id="home" aria-label="Portfolio folders">
   <header class="hub__head">
-    <a class="logo hub__logo" href="index.html" aria-label="Jenna Ferguson, home"><svg class="seal" viewBox="0 0 120 120" aria-hidden="true" focusable="false"><defs><clipPath id="sealClip"><circle cx="60" cy="60" r="36"/></clipPath><path id="sealTop" d="M16.5 60A43.5 43.5 0 0 1 103.5 60"/><path id="sealBot" d="M9 60A51 51 0 0 0 111 60"/></defs><circle cx="60" cy="60" r="58" fill="#FBF9F4"/><circle cx="60" cy="60" r="55.2" fill="none" stroke="#241D20" stroke-width="1.1"/><text class="seal__t" text-anchor="middle"><textPath href="#sealTop" startOffset="50%">JENNA FERGUSON</textPath></text><text class="seal__t" text-anchor="middle"><textPath href="#sealBot" startOffset="50%">PORTFOLIO</textPath></text><circle cx="13.5" cy="60" r="2.4" fill="#FDD0D1" stroke="#241D20" stroke-width=".8"/><circle cx="106.5" cy="60" r="2.4" fill="#FDD0D1" stroke="#241D20" stroke-width=".8"/><image href="assets/img/jenna-logo.webp" x="24" y="24" width="72" height="72" clip-path="url(#sealClip)" preserveAspectRatio="xMidYMid slice"/><circle cx="60" cy="60" r="36" fill="none" stroke="#241D20" stroke-width="1.2"/></svg></a>
+    <a class="logo hub__logo" href="index.html?cover" aria-label="Jenna Ferguson, back to the folder cover" title="Back to the folder cover"><svg class="seal" viewBox="0 0 120 120" aria-hidden="true" focusable="false"><defs><clipPath id="sealClip"><circle cx="60" cy="60" r="36"/></clipPath><path id="sealTop" d="M16.5 60A43.5 43.5 0 0 1 103.5 60"/><path id="sealBot" d="M9 60A51 51 0 0 0 111 60"/></defs><circle cx="60" cy="60" r="58" fill="#FBF9F4"/><circle cx="60" cy="60" r="55.2" fill="none" stroke="#241D20" stroke-width="1.1"/><text class="seal__t" text-anchor="middle"><textPath href="#sealTop" startOffset="50%">JENNA FERGUSON</textPath></text><text class="seal__t" text-anchor="middle"><textPath href="#sealBot" startOffset="50%">PORTFOLIO</textPath></text><circle cx="13.5" cy="60" r="2.4" fill="#FDD0D1" stroke="#241D20" stroke-width=".8"/><circle cx="106.5" cy="60" r="2.4" fill="#FDD0D1" stroke="#241D20" stroke-width=".8"/><image href="assets/img/jenna-logo.webp" x="24" y="24" width="72" height="72" clip-path="url(#sealClip)" preserveAspectRatio="xMidYMid slice"/><circle cx="60" cy="60" r="36" fill="none" stroke="#241D20" stroke-width="1.2"/></svg></a>
     <p class="hub__kicker">creative portfolio</p>
     <a class="hub__scroll" href="#hello">scroll <span aria-hidden="true">↓</span></a>
     <div class="hub__title">
@@ -135,6 +135,6 @@
   </div>
 </footer>
 
-<script defer src="assets/js/site.js?v=r2"></script>
+<script defer src="assets/js/site.js?v=r6"></script>
 </body>
 </html>

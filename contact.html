@@ -17,13 +17,13 @@
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="preload" href="assets/fonts/bodoni-moda.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/site.css?v=r2">
+<link rel="stylesheet" href="assets/css/site.css?v=r6">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="bar">
-  <a class="logo" href="index.html" aria-label="Jenna Ferguson, home"><svg class="seal" viewBox="0 0 120 120" aria-hidden="true" focusable="false"><defs><clipPath id="sealClip"><circle cx="60" cy="60" r="36"/></clipPath><path id="sealTop" d="M16.5 60A43.5 43.5 0 0 1 103.5 60"/><path id="sealBot" d="M9 60A51 51 0 0 0 111 60"/></defs><circle cx="60" cy="60" r="58" fill="#FBF9F4"/><circle cx="60" cy="60" r="55.2" fill="none" stroke="#241D20" stroke-width="1.1"/><text class="seal__t" text-anchor="middle"><textPath href="#sealTop" startOffset="50%">JENNA FERGUSON</textPath></text><text class="seal__t" text-anchor="middle"><textPath href="#sealBot" startOffset="50%">PORTFOLIO</textPath></text><circle cx="13.5" cy="60" r="2.4" fill="#FDD0D1" stroke="#241D20" stroke-width=".8"/><circle cx="106.5" cy="60" r="2.4" fill="#FDD0D1" stroke="#241D20" stroke-width=".8"/><image href="assets/img/jenna-logo.webp" x="24" y="24" width="72" height="72" clip-path="url(#sealClip)" preserveAspectRatio="xMidYMid slice"/><circle cx="60" cy="60" r="36" fill="none" stroke="#241D20" stroke-width="1.2"/></svg></a>
+  <a class="logo" href="index.html?cover" aria-label="Jenna Ferguson, back to the folder cover" title="Back to the folder cover"><svg class="seal" viewBox="0 0 120 120" aria-hidden="true" focusable="false"><defs><clipPath id="sealClip"><circle cx="60" cy="60" r="36"/></clipPath><path id="sealTop" d="M16.5 60A43.5 43.5 0 0 1 103.5 60"/><path id="sealBot" d="M9 60A51 51 0 0 0 111 60"/></defs><circle cx="60" cy="60" r="58" fill="#FBF9F4"/><circle cx="60" cy="60" r="55.2" fill="none" stroke="#241D20" stroke-width="1.1"/><text class="seal__t" text-anchor="middle"><textPath href="#sealTop" startOffset="50%">JENNA FERGUSON</textPath></text><text class="seal__t" text-anchor="middle"><textPath href="#sealBot" startOffset="50%">PORTFOLIO</textPath></text><circle cx="13.5" cy="60" r="2.4" fill="#FDD0D1" stroke="#241D20" stroke-width=".8"/><circle cx="106.5" cy="60" r="2.4" fill="#FDD0D1" stroke="#241D20" stroke-width=".8"/><image href="assets/img/jenna-logo.webp" x="24" y="24" width="72" height="72" clip-path="url(#sealClip)" preserveAspectRatio="xMidYMid slice"/><circle cx="60" cy="60" r="36" fill="none" stroke="#241D20" stroke-width="1.2"/></svg></a>
   <nav class="tabs" aria-label="Main"><a href="work.html">Work</a><a href="creative-lab.html">Creative Lab</a><a href="about.html">About</a><a href="credentials.html">Credentials</a><a href="services.html">Services</a><a href="contact.html" aria-current="page">Contact</a></nav>
 </header>
 <main id="main">
@@ -35,6 +35,58 @@
     <a class="btn" href="mailto:jferg1103@gmail.com">jferg1103@gmail.com <span class="arr" aria-hidden="true">→</span></a>
     <a class="btn btn--ghost" href="https://www.linkedin.com/in/jennafergusonpr/" rel="noopener" target="_blank">LinkedIn</a>
     <a class="btn btn--ghost" href="resume.html">My résumé</a>
+  </div>
+</section>
+<section class="wrap post" id="letter" aria-labelledby="post-h" data-key="" data-to="jferg1103@gmail.com">
+  <div class="post__head">
+    <h2 id="post-h">or write me a <span class="script">letter</span></h2>
+    <p>Prefer a little ceremony? Write your note on the card, seal it and drop it in the mailbox. The email button above always works too.</p>
+  </div>
+  <div class="post__stage">
+    <div class="post__zone">
+      <div class="post__prompt">
+        <div class="invite">
+          <p class="script invite__h">write me a letter</p>
+          <p class="invite__p">Open the envelope, write your note and send it my way.</p>
+          <button type="button" class="btn" data-open>Open the envelope</button>
+        </div>
+        <div class="result" aria-live="polite">
+          <p class="script result__h"></p>
+          <p class="result__p"></p>
+          <div class="result__row"></div>
+        </div>
+      </div>
+      <form class="post__card" action="mailto:jferg1103@gmail.com" method="get" enctype="text/plain">
+        <p class="card__to script">dear Jenna,</p>
+        <label class="f"><span>your name</span><input name="name" type="text" autocomplete="name" required maxlength="80"></label>
+        <label class="f"><span>your email</span><input name="email" type="email" autocomplete="email" required maxlength="120"></label>
+        <label class="f"><span>your note</span><textarea name="body" rows="4" required minlength="5" maxlength="1500"></textarea></label>
+        <input type="hidden" name="subject" value="A note from your portfolio">
+        <label class="hp" aria-hidden="true">Leave this empty <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off"></label>
+        <p class="card__err" role="alert" hidden></p>
+        <div class="card__row"><button class="btn" type="submit">Seal &amp; send <span class="arr" aria-hidden="true">→</span></button></div>
+        <p class="card__fine">Sending opens your email app with your letter ready.</p>
+      </form>
+      <div class="env" aria-hidden="true"><svg class="env__back" viewBox="0 0 440 264" focusable="false"><rect class="e-back" x="2" y="2" width="436" height="260" rx="14"/></svg><div class="env__flap">
+  <svg class="flap__out" viewBox="0 0 440 160" preserveAspectRatio="none" focusable="false"><path class="e-flap" d="M3 3 H437 L220 156 Z"/></svg>
+  <svg class="flap__in" viewBox="0 0 440 160" preserveAspectRatio="none" focusable="false"><path class="e-flap e-flap--in" d="M3 3 H437 L220 156 Z"/></svg>
+</div><svg class="env__front" viewBox="0 0 440 264" focusable="false">
+  <path class="e-front" d="M3 84 L220 154 L437 84 V248 Q437 261 424 261 H16 Q3 261 3 248 Z"/>
+  <path class="e-seam" d="M4 259 L220 154 L436 259"/>
+  <g class="e-stamp"><rect x="382" y="118" width="42" height="52" rx="3"/><rect class="e-stamp__in" x="388" y="124" width="30" height="40" rx="2"/></g>
+  <text class="e-to" x="214" y="226" text-anchor="middle">for Jenna</text>
+</svg><span class="env__seal"><svg viewBox="0 0 60 60" focusable="false"><circle class="w-o" cx="30" cy="30" r="27"/><circle class="w-i" cx="30" cy="30" r="20"/><path class="w-h" d="M30 41 C19 33 18 25 23.5 22 C27 20.4 29.4 22.4 30 24.4 C30.6 22.4 33 20.4 36.5 22 C42 25 41 33 30 41 Z"/></svg></span></div>
+    </div>
+    <div class="post__mail" aria-hidden="true"><svg class="mb" viewBox="0 0 270 290" focusable="false">
+  <ellipse class="mb-gr" cx="110" cy="284" rx="62" ry="6"/>
+  <rect class="mb-post" x="96" y="212" width="28" height="68" rx="3"/>
+  <g class="mb-flag"><rect class="mb-arm" x="196" y="96" width="9" height="56" rx="4.5"/><rect class="mb-fl" x="205" y="96" width="42" height="26" rx="4"/></g>
+  <path class="mb-body" d="M24 214 V104 Q24 38 110 38 Q196 38 196 104 V214 Z"/>
+  <path class="mb-door" d="M40 214 V108 Q40 54 110 54 Q180 54 180 108 V214 Z"/>
+  <rect class="mb-slot" x="64" y="104" width="92" height="13" rx="6.5"/>
+  <text class="mb-txt" x="110" y="170" text-anchor="middle">letters</text>
+  <rect class="mb-latch" x="96" y="190" width="28" height="9" rx="4.5"/>
+</svg></div>
   </div>
 </section>
 </main>
@@ -64,6 +116,6 @@
     </div>
   </div>
 </footer>
-<script defer src="assets/js/site.js?v=r2"></script>
+<script defer src="assets/js/site.js?v=r6"></script>
 </body>
 </html>
