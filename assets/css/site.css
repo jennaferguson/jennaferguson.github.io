@@ -21,6 +21,11 @@
   --taupe:#9B8983;  /* Warm Taupe: details, never body text */
   /* derived (blends of the palette only) */
   --manila:color-mix(in srgb,var(--creamy) 50%,var(--baby));
+  /* folder tints: blends of the palette only */
+  --butter:#FBECCB;  /* lemon 60% + baby pink 40% */
+  --blush:#F9E0DC;   /* baby pink 50% + paper cream 50% */
+  --rose:#E0B8B9;    /* baby pink 88% + soft black 12% */
+  --sky:#D0E0E8;     /* soft blue 75% + paper cream 25% */
   --ink-soft:color-mix(in srgb,var(--ink) 76%,var(--paper));
   --line:rgb(36 29 32/.16);
   /* type */
@@ -148,9 +153,10 @@ h1[tabindex="-1"]:focus,h1[tabindex="-1"]:focus-visible{outline:none}
 .c-creamy{--c:var(--creamy)}
 .c-bloom{--c:var(--bloom)}
 .c-lemon{--c:var(--lemon)}
-.c-paper{--c:var(--paper)}
-.c-blue{--c:var(--blue)}
-.c-ink{--c:var(--ink);--fg:var(--paper);--accent:var(--baby)}
+.c-butter{--c:var(--butter)}
+.c-blush{--c:var(--blush)}
+.c-rose{--c:var(--rose)}
+.c-sky{--c:var(--sky)}
 
 /* tab positions (left offsets; right ones are measured from the right edge) */
 .tab-l1{--tl:5cqw}
@@ -158,12 +164,12 @@ h1[tabindex="-1"]:focus,h1[tabindex="-1"]:focus-visible{outline:none}
 .tab-r1{--tl:calc(100cqw - var(--tabw) - 6cqw)}
 .tab-r2{--tl:calc(100cqw - var(--tabw) - 24cqw)}
 
-/* the folder shape: body + tab + two soft shoulders, one continuous linen texture */
+/* the folder shape: body + tab + two soft shoulders, one continuous paper-grain texture */
 .shape{position:absolute;inset:0;filter:drop-shadow(0 -5px 9px rgb(36 29 32/.16))}
-.shape__body,.shape__tab{position:absolute;pointer-events:auto;background-color:var(--c);background-image:url(../img/linen.webp);background-size:256px 256px;background-repeat:repeat}
+.shape__body,.shape__tab{position:absolute;pointer-events:auto;background-color:var(--c);background-image:url(../img/paper-grain.webp);background-size:256px 256px;background-repeat:repeat}
 .shape__body{left:0;right:0;bottom:0;top:var(--tabh);border-radius:var(--r) var(--r) 0 0;background-position:0 calc(var(--tabh)*-1)}
 .shape__tab{top:0;left:var(--tl);width:var(--tabw);height:calc(var(--tabh) + 1px);border-radius:22px 22px 0 0;background-position:calc(var(--tl)*-1) 0}
-.shape__tab::before,.shape__tab::after{content:"";position:absolute;bottom:0;width:var(--fr);height:var(--fr);background-color:var(--c);background-image:url(../img/linen.webp);background-size:256px 256px}
+.shape__tab::before,.shape__tab::after{content:"";position:absolute;bottom:0;width:var(--fr);height:var(--fr);background-color:var(--c);background-image:url(../img/paper-grain.webp);background-size:256px 256px}
 .shape__tab::before{left:calc(var(--fr)*-1);background-position:calc(var(--tl)*-1 + var(--fr)) 0;-webkit-mask:radial-gradient(circle at 0 0,transparent calc(var(--fr) - .6px),#000 var(--fr));mask:radial-gradient(circle at 0 0,transparent calc(var(--fr) - .6px),#000 var(--fr))}
 .shape__tab::after{right:calc(var(--fr)*-1);background-position:calc((var(--tl) + var(--tabw))*-1) 0;-webkit-mask:radial-gradient(circle at 100% 0,transparent calc(var(--fr) - .6px),#000 var(--fr));mask:radial-gradient(circle at 100% 0,transparent calc(var(--fr) - .6px),#000 var(--fr))}
 
@@ -514,7 +520,7 @@ a.svc__c:hover{transform:translateY(-4px)}
 .foot__open{margin-top:1.1rem;font:600 1.15rem/1.4 var(--sans)}
 
 .pj{display:grid;grid-template-columns:1fr 1fr;gap:1rem;padding-bottom:1.4rem}
-.pj__card{display:flex;flex-direction:column;gap:.6rem;min-width:0;padding:1.3rem 1.5rem 1.5rem;border-radius:20px;background-color:var(--c,var(--paper));background-image:url(../img/linen.webp);background-size:256px 256px;box-shadow:var(--sh-s);text-decoration:none;color:var(--ink);transition:transform .35s var(--ease)}
+.pj__card{display:flex;flex-direction:column;gap:.6rem;min-width:0;padding:1.3rem 1.5rem 1.5rem;border-radius:20px;background-color:var(--c,var(--paper));background-image:url(../img/paper-grain.webp);background-size:256px 256px;box-shadow:var(--sh-s);text-decoration:none;color:var(--ink);transition:transform .35s var(--ease)}
 .pj__next{text-align:right;align-items:flex-end}
 .pj__k{font:700 1.05rem/1.2 var(--sans)}
 .pj__t{font:500 clamp(1.5rem,3vw,2.2rem)/1.05 var(--serif);font-optical-sizing:none;font-variation-settings:"opsz" 12;letter-spacing:-.02em}
