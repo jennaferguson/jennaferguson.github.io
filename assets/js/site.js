@@ -47,7 +47,6 @@
     cta && cta.addEventListener('click', open);
     skip && skip.addEventListener('click', finish);
     d.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !done) finish(); });
-    cta && cta.focus({ preventScroll: true });
   }
 
   /* ---------- 2. Hub: chosen folder opens, then we go -------------------- */
