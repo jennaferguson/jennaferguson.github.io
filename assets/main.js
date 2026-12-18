@@ -133,7 +133,7 @@ document.addEventListener('DOMContentLoaded', () => {
       mx = e.clientX; my = e.clientY;
       document.documentElement.classList.add('custom-cursor');
       dot.classList.add('show'); ring.classList.add('show');
-      const view = !!e.target.closest('.proj,.gallery-open');
+      const view = !!e.target.closest('.proj,.gallery-open,.tile,.p-media');
       const hover = !view && !!e.target.closest('a,button,input,textarea,select');
       dot.classList.toggle('hover', hover); ring.classList.toggle('hover', hover);
       dot.classList.toggle('view', view); ring.classList.toggle('view', view);

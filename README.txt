@@ -52,3 +52,16 @@ MOTION UPDATE (December 2026)
   without JavaScript, everything shows immediately. A 3.5 second fallback reveals the page if a script fails.
 - Fonts now load with <link> tags instead of a CSS @import. Link preview image: assets/og-image.jpg.
 - Homepage photo: assets/profile.webp with assets/profile.jpg fallback (about 60 KB instead of 2 MB).
+
+SUMMER FEED UPDATE (December 2026)
+- New files: assets/summer.css (summer colors: light yellow, pinks, baby blue, plus feed styles) and
+  assets/feed.js (feed behaviour). Both load on every page after motion.css / motion.js.
+- Homepage "Selected Work" is now a phone that scrolls through her posts as the visitor scrolls the page.
+- projects.html is a social-style profile: highlight bubbles filter by category (also via ?cat=branding,
+  print, social, campaign), Feed / Grid tabs, posts with swipeable image carousels, likes (double-tap or
+  heart, saved in the visitor's own browser only), share, and "View project".
+- Feed images live in assets/feed/ (540 px and 1080 px WebP). The posts are written out in the HTML;
+  to add a project, copy an existing <article class="post"> in projects.html and a <article class="p-post">
+  in index.html, and add a matching <a class="tile"> for the grid.
+- With reduced motion turned on, the phone becomes a normal scrollable box. Without JavaScript,
+  every post is still shown.
