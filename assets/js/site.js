@@ -139,4 +139,11 @@
       setTimeout(function () { rv.forEach(function (n) { n.classList.add('in'); }); }, 3800);
     }
   }
+
+  /* ---------- 6. Keep the current file tab in view on small screens ------- */
+  var cur = d.querySelector('.tabs [aria-current="page"]');
+  if (cur && cur.parentElement) {
+    var tb = cur.parentElement;
+    tb.scrollLeft = Math.max(0, cur.offsetLeft - (tb.clientWidth - cur.offsetWidth) / 2);
+  }
 })();
