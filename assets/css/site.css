@@ -141,9 +141,9 @@ h1[tabindex="-1"]:focus,h1[tabindex="-1"]:focus-visible{outline:none}
 .files{position:relative;display:flex;flex-direction:column}
 /* Each folder: the big name sits on a paper label on the TAB. Under it, a thin strip of folder
    shows a small caption and a round arrow, on the side away from the tab. */
-.folder{--F:clamp(2.1rem,min(3.1vw,3.9svh),3.2rem);--labh:calc(var(--F)*1.65);--tp:8px;--g:clamp(2.3rem,calc(var(--F)*1.1),2.9rem);--label:#FFFBF4;
-  --tabh:calc(var(--labh) + var(--tp)*2);--band:calc(var(--g) + 10px);--strip:calc(var(--tabh) + var(--band));
-  --r:30px;--fr:18px;--tabw:calc(var(--F)*7.9 + 24px);--tl:5cqw;--edge:max(1.2rem,4.4cqw);--fh:calc(var(--strip) + var(--tabh) + 44px);--c:var(--baby);--fg:var(--ink);--accent:var(--ink);
+.folder{--F:clamp(2.1rem,min(3.1vw,3.9svh),3.2rem);--labh:calc(var(--F)*1.65);--tp:8px;--g:calc(var(--F)*.95);--label:#FFFBF4;
+  --tabh:calc(var(--labh) + var(--tp)*2);--band:calc(var(--F)*.6);--strip:calc(var(--tabh) + var(--band));
+  --r:30px;--fr:18px;--tabw:calc(var(--F)*8.8 + 24px);--tl:5cqw;--edge:max(1.2rem,4.4cqw);--fh:calc(var(--strip) + var(--tabh) + 44px);--c:var(--baby);--fg:var(--ink);--accent:var(--ink);
   position:relative;display:block;height:var(--h,var(--fh));margin-top:calc(var(--strip) - var(--fh));container-type:inline-size;text-decoration:none;color:var(--fg);pointer-events:none;transition:transform .4s var(--ease),opacity .35s}
 .folder:first-child{margin-top:0}
 .folder--last{--h:calc(var(--strip) + clamp(56px,7svh,90px))}
@@ -175,23 +175,19 @@ h1[tabindex="-1"]:focus,h1[tabindex="-1"]:focus-visible{outline:none}
 
 /* the label: a paper slip on the tab, words centred on the slip */
 .row{display:contents}
-.fname{position:absolute;z-index:2;left:calc(var(--tl) + 12px);top:var(--tp);width:calc(var(--tabw) - 24px);height:var(--labh);box-sizing:border-box;display:block;padding:0;background:var(--label);color:var(--ink);border:1.5px solid var(--ink);border-radius:9px;box-shadow:0 1px 0 #fff inset,0 3px 7px rgb(36 29 32/.22);pointer-events:auto;
+.fname{position:absolute;z-index:2;left:calc(var(--tl) + 12px);top:var(--tp);width:calc(var(--tabw) - 24px);height:var(--labh);box-sizing:border-box;display:flex;align-items:center;justify-content:center;gap:calc(var(--F)*.28);padding:0 calc(var(--F)*.3);background:var(--label);color:var(--ink);border:1.5px solid var(--ink);border-radius:9px;box-shadow:0 1px 0 #fff inset,0 3px 7px rgb(36 29 32/.22);pointer-events:auto;
   font:500 var(--F)/calc(var(--labh) - 3px) var(--serif);font-optical-sizing:none;font-variation-settings:"opsz" 12;letter-spacing:-.02em;white-space:nowrap;text-align:center}
 .fname .script{font-size:1.1em;letter-spacing:0;font-variation-settings:normal;-webkit-text-stroke:.4px var(--ink);color:var(--ink);padding:0 .04em}
 
 /* small caption + round arrow in the strip under the tab, on the side away from the tab */
-.tag{position:absolute;z-index:2;top:var(--tabh);height:var(--band);display:flex;align-items:center;font:700 1.05rem/1.15 var(--sans);letter-spacing:.005em;color:var(--fg);pointer-events:auto;max-width:calc(100cqw - var(--g) - var(--edge)*2 - 14px)}
-.go{position:absolute;z-index:2;top:calc(var(--tabh) + (var(--band) - var(--g))/2);display:grid;place-items:center;width:var(--g);height:var(--g);background:var(--baby);color:var(--ink);border:1.5px solid var(--ink);border-radius:50%;box-shadow:0 0 0 3px var(--label);font:600 calc(var(--g)*.46)/1 var(--sans);pointer-events:auto;transition:transform .35s var(--ease),background .25s,color .25s}
-.tab-l1 .go,.tab-l2 .go{right:var(--edge)}
-.tab-l1 .tag,.tab-l2 .tag{right:calc(var(--edge) + var(--g) + 14px);justify-content:flex-end;text-align:right}
-.tab-r1 .go,.tab-r2 .go{left:var(--edge)}
-.tab-r1 .tag,.tab-r2 .tag{left:calc(var(--edge) + var(--g) + 14px)}
+.fn{display:block;line-height:calc(var(--labh) - 3px);white-space:nowrap}
+.go{flex:none;display:grid;place-items:center;width:var(--g);height:var(--g);background:var(--baby);color:var(--ink);border:1.5px solid var(--ink);border-radius:50%;font:600 calc(var(--g)*.5)/1 var(--sans);letter-spacing:0;transition:transform .35s var(--ease),background .25s,color .25s}
+.vh{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
 @media (hover:hover){
   .folder:hover{transform:translateY(-3px)}
   .folder:hover .go{background:var(--ink);color:var(--baby)}
-  .tab-l1:hover .go,.tab-l2:hover .go{transform:translateX(5px)}
-  .tab-r1:hover .go,.tab-r2:hover .go{transform:translateX(-5px)}
+  .folder:hover .go{transform:translateX(3px)}
 }
 .folder:focus-visible{outline:none}
 .folder:focus-visible .go{background:var(--ink);color:var(--baby)}
@@ -212,8 +208,7 @@ h1[tabindex="-1"]:focus,h1[tabindex="-1"]:focus-visible{outline:none}
   .hub h1{display:block;font-size:clamp(3.8rem,19vw,5.4rem);line-height:.9}
   .hub h1 .script{display:block;font-size:1.12em;margin-left:-.02em;top:0}
   .dotlabel{position:static;display:inline-block;transform:none;margin-bottom:1rem;font-size:1.05rem}
-  .folder{--F:clamp(1.8rem,8.6vw,2.6rem);--g:2.3rem;--tp:7px;--r:24px;--tl:6cqw}
-  .tag{font-size:1rem}
+  .folder{--F:clamp(1.8rem,8.6vw,2.6rem);--tp:7px;--r:24px;--tl:6cqw}
   .folder--last{--h:calc(var(--strip) + 56px)}
   .tab-l1{--tl:6cqw}
   .tab-r1{--tl:calc(100cqw - var(--tabw) - 6cqw)}
