@@ -216,4 +216,12 @@
       });
     });
   });
+
+  /* ---------- 9. Phones: scroll the tab bar so the current tab is in view ---- */
+  var tabsEl = d.querySelector('.tabs');
+  var curTab = tabsEl && tabsEl.querySelector('[aria-current]');
+  if (curTab) {
+    var offset = curTab.getBoundingClientRect().left - tabsEl.getBoundingClientRect().left + tabsEl.scrollLeft;
+    tabsEl.scrollLeft = Math.max(0, offset - (tabsEl.clientWidth - curTab.offsetWidth) / 2);
+  }
 })();

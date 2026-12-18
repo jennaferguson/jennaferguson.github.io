@@ -18,7 +18,7 @@
 <link rel="preload" href="assets/fonts/pinyon-script.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/bodoni-moda.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/site.css?v=r1">
+<link rel="stylesheet" href="assets/css/site.css?v=r2">
 <script>(function(){var h=document.documentElement;h.classList.add('js');try{if(sessionStorage.getItem('jf-seen'))h.classList.add('seen')}catch(e){}})()</script>
 </head>
 <body>
@@ -51,61 +51,51 @@
 
 <main id="main">
 
-<!-- ============ Home: the pink accordion folders ============ -->
+<!-- ============ Home: a vertical stack of file folders ============ -->
 <section class="hub" id="home" aria-label="Portfolio folders">
-  <a class="logo hub__logo" href="index.html" aria-label="Jenna Ferguson, home"><svg class="seal" viewBox="0 0 120 120" aria-hidden="true" focusable="false"><defs><clipPath id="sealClip"><circle cx="60" cy="60" r="36"/></clipPath><path id="sealTop" d="M16.5 60A43.5 43.5 0 0 1 103.5 60"/><path id="sealBot" d="M9 60A51 51 0 0 0 111 60"/></defs><circle cx="60" cy="60" r="58" fill="#FBF9F4"/><circle cx="60" cy="60" r="55.2" fill="none" stroke="#241D20" stroke-width="1.1"/><text class="seal__t" text-anchor="middle"><textPath href="#sealTop" startOffset="50%">JENNA FERGUSON</textPath></text><text class="seal__t" text-anchor="middle"><textPath href="#sealBot" startOffset="50%">PORTFOLIO</textPath></text><circle cx="13.5" cy="60" r="2.4" fill="#FDD0D1" stroke="#241D20" stroke-width=".8"/><circle cx="106.5" cy="60" r="2.4" fill="#FDD0D1" stroke="#241D20" stroke-width=".8"/><image href="assets/img/jenna-logo.webp" x="24" y="24" width="72" height="72" clip-path="url(#sealClip)" preserveAspectRatio="xMidYMid slice"/><circle cx="60" cy="60" r="36" fill="none" stroke="#241D20" stroke-width="1.2"/></svg></a>
-  <div class="files">
-
-    <div class="folder folder--title" style="--tagtop:15%">
-      <div class="pink" aria-hidden="true"><span class="sheet"></span></div>
-      <h1><span>Jenna</span> <span class="script">Ferguson</span></h1>
-      <span class="tag">pr · strategy · social · brand</span>
+  <header class="hub__head">
+    <a class="logo hub__logo" href="index.html" aria-label="Jenna Ferguson, home"><svg class="seal" viewBox="0 0 120 120" aria-hidden="true" focusable="false"><defs><clipPath id="sealClip"><circle cx="60" cy="60" r="36"/></clipPath><path id="sealTop" d="M16.5 60A43.5 43.5 0 0 1 103.5 60"/><path id="sealBot" d="M9 60A51 51 0 0 0 111 60"/></defs><circle cx="60" cy="60" r="58" fill="#FBF9F4"/><circle cx="60" cy="60" r="55.2" fill="none" stroke="#241D20" stroke-width="1.1"/><text class="seal__t" text-anchor="middle"><textPath href="#sealTop" startOffset="50%">JENNA FERGUSON</textPath></text><text class="seal__t" text-anchor="middle"><textPath href="#sealBot" startOffset="50%">PORTFOLIO</textPath></text><circle cx="13.5" cy="60" r="2.4" fill="#FDD0D1" stroke="#241D20" stroke-width=".8"/><circle cx="106.5" cy="60" r="2.4" fill="#FDD0D1" stroke="#241D20" stroke-width=".8"/><image href="assets/img/jenna-logo.webp" x="24" y="24" width="72" height="72" clip-path="url(#sealClip)" preserveAspectRatio="xMidYMid slice"/><circle cx="60" cy="60" r="36" fill="none" stroke="#241D20" stroke-width="1.2"/></svg></a>
+    <p class="hub__kicker">creative portfolio</p>
+    <a class="hub__scroll" href="#hello">scroll <span aria-hidden="true">↓</span></a>
+    <div class="hub__title">
+      <div class="hub__titlein">
+        <span class="dotlabel">pr · strategy · social · brand</span>
+        <h1><span>Jenna</span> <span class="script">Ferguson</span></h1>
+      </div>
     </div>
-
-    <a class="folder t1" href="work.html" style="--tagtop:13%">
-      <span class="doc" aria-hidden="true"></span>
-      <span class="pink" aria-hidden="true"><span class="sheet"></span><span class="tab"></span></span>
-      <span class="fname"><span>selected</span> <span class="script">work</span></span>
+  </header>
+  <div class="files">
+    <a class="folder c-baby tab-l1" href="work.html">
+      <span class="shape" aria-hidden="true"><span class="shape__body"></span><span class="shape__tab"></span></span>
+      <span class="row"><span class="fname"><span>selected</span> <span class="script">work</span></span><span class="go" aria-hidden="true">→</span></span>
       <span class="tag">case studies · campaigns</span>
     </a>
-
-    <a class="folder t2" href="creative-lab.html" style="--tagtop:24%">
-      <span class="doc doc--b" aria-hidden="true"></span>
-      <span class="pink" aria-hidden="true"><span class="sheet"></span><span class="tab"></span></span>
-      <span class="fname"><span>the creative</span> <span class="script">lab</span></span>
+    <a class="folder c-lemon tab-l2" href="creative-lab.html">
+      <span class="shape" aria-hidden="true"><span class="shape__body"></span><span class="shape__tab"></span></span>
+      <span class="row"><span class="fname"><span>the creative</span> <span class="script">lab</span></span><span class="go" aria-hidden="true">→</span></span>
       <span class="tag">self-initiated concepts</span>
     </a>
-
-    <a class="folder t3" href="about.html" style="--tagtop:9%">
-      <span class="doc doc--c" aria-hidden="true"></span>
-      <span class="pink" aria-hidden="true"><span class="sheet"></span><span class="tab"></span></span>
-      <span class="fname"><span>about</span> <span class="script">me</span></span>
+    <a class="folder c-paper tab-r1" href="about.html">
+      <span class="shape" aria-hidden="true"><span class="shape__body"></span><span class="shape__tab"></span></span>
+      <span class="row"><span class="fname"><span>about</span> <span class="script">me</span></span><span class="go" aria-hidden="true">→</span></span>
       <span class="tag">who's behind the work</span>
     </a>
-
-    <a class="folder t1" href="credentials.html" style="--tagtop:20%">
-      <span class="doc" aria-hidden="true"></span>
-      <span class="pink" aria-hidden="true"><span class="sheet"></span><span class="tab"></span></span>
-      <span class="fname"><span>my</span> <span class="script">credentials</span></span>
+    <a class="folder c-ink tab-l1" href="credentials.html">
+      <span class="shape" aria-hidden="true"><span class="shape__body"></span><span class="shape__tab"></span></span>
+      <span class="row"><span class="fname"><span>my</span> <span class="script">credentials</span></span><span class="go" aria-hidden="true">→</span></span>
       <span class="tag">certifications · courses</span>
     </a>
-
-    <a class="folder t3" href="services.html" style="--tagtop:15%">
-      <span class="doc doc--b" aria-hidden="true"></span>
-      <span class="pink" aria-hidden="true"><span class="sheet"></span><span class="tab"></span></span>
-      <span class="fname"><span>what I</span> <span class="script">offer</span></span>
+    <a class="folder c-blue tab-r2" href="services.html">
+      <span class="shape" aria-hidden="true"><span class="shape__body"></span><span class="shape__tab"></span></span>
+      <span class="row"><span class="fname"><span>what I</span> <span class="script">offer</span></span><span class="go" aria-hidden="true">→</span></span>
       <span class="tag">ways to work together</span>
     </a>
-
-    <a class="folder t2" href="contact.html" style="--tagtop:27%">
-      <span class="doc doc--c" aria-hidden="true"></span>
-      <span class="pink" aria-hidden="true"><span class="sheet"></span><span class="tab"></span></span>
-      <span class="fname"><span>let's</span> <span class="script">talk</span></span>
-      <span class="tag">projects · opportunities</span>
+    <a class="folder c-bloom folder--last folder--wide tab-l2" href="contact.html">
+      <span class="shape" aria-hidden="true"><span class="shape__body"></span><span class="shape__tab"></span></span>
+      <span class="row"><span class="fname"><span>let's</span> <span class="script">talk</span></span><span class="go" aria-hidden="true">→</span></span>
+      <span class="tag">full-time · internships · projects</span>
     </a>
-
   </div>
-  <a class="hub__scroll" href="#hello">Scroll ↓</a>
 </section>
 
 <!-- ============ Editorial intro ============ -->
@@ -133,6 +123,7 @@
 <footer class="foot">
   <div class="wrap">
     <h2>Let's create something <span class="script">people remember.</span></h2>
+    <p class="foot__open">Open to full-time roles, internships and projects.</p>
     <div class="foot__row">
       <a class="btn" href="mailto:jferg1103@gmail.com">Email me <span class="arr" aria-hidden="true">→</span></a>
       <a class="btn btn--ghost" href="https://www.linkedin.com/in/jennafergusonpr/" rel="noopener" target="_blank">LinkedIn</a>
@@ -144,6 +135,6 @@
   </div>
 </footer>
 
-<script defer src="assets/js/site.js?v=r1"></script>
+<script defer src="assets/js/site.js?v=r2"></script>
 </body>
 </html>
